@@ -1,0 +1,129 @@
+<svg width="300" height="200" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="svgcreator-clock-300x200-quarter">
+      <path d="M0 0L-73.6 0A73.6 73.6 0 0 1 0 -73.6Z" />
+    </clipPath>
+    <clipPath id="svgcreator-clock-300x200-rest">
+      <path d="M0 0L0 -73.6A73.6 73.6 0 1 1 -73.6 0Z" />
+    </clipPath>
+    <filter id="svgcreator-clock-300x200-grunge">
+      <feTurbulence type="fractalNoise" baseFrequency="0.5625" numOctaves="3" seed="2" result="noise" />
+      <feColorMatrix in="noise" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.8 0 0 0 -0.2" result="wear" />
+      <feComposite in="SourceGraphic" in2="wear" operator="in" />
+    </filter>
+    <linearGradient id="svgcreator-clock-bevel">
+      <stop offset="0" stop-color="#000" stop-opacity="0.45" />
+      <stop offset="0.45" stop-color="#000" stop-opacity="0.05" />
+      <stop offset="0.5" stop-color="#fff" stop-opacity="0.55" />
+      <stop offset="0.7" stop-color="#fff" stop-opacity="0.15" />
+      <stop offset="1" stop-color="#000" stop-opacity="0.2" />
+    </linearGradient>
+    <filter id="svgcreator-clock-hand-shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="0.64" stdDeviation="0.64" flood-color="#000" flood-opacity="0.7" />
+    </filter>
+    <radialGradient id="svgcreator-clock-falloff">
+      <stop offset="0" stop-color="#fff" stop-opacity="1" />
+      <stop offset="0.3" stop-color="#fff" stop-opacity="0.9" />
+      <stop offset="0.7" stop-color="#fff" stop-opacity="0.55" />
+      <stop offset="1" stop-color="#fff" stop-opacity="0.3" />
+    </radialGradient>
+    <mask id="svgcreator-clock-300x200-light">
+      <circle r="73.6" fill="url(#svgcreator-clock-falloff)" />
+    </mask>
+    <radialGradient id="svgcreator-clock-haze">
+      <stop offset="0" stop-color="#2c4372" stop-opacity="0.45" />
+      <stop offset="0.5" stop-color="#16223d" stop-opacity="0.2" />
+      <stop offset="1" stop-color="#000" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="svgcreator-clock-streak">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.95" />
+      <stop offset="0.08" stop-color="#dbe6ff" stop-opacity="0.7" />
+      <stop offset="0.35" stop-color="#7d9ad8" stop-opacity="0.25" />
+      <stop offset="1" stop-color="#3a5aa0" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="svgcreator-clock-core">
+      <stop offset="0" stop-color="#fff" stop-opacity="1" />
+      <stop offset="0.12" stop-color="#f2f6ff" stop-opacity="0.85" />
+      <stop offset="0.35" stop-color="#a9c0f0" stop-opacity="0.3" />
+      <stop offset="1" stop-color="#5d7cc4" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect class="clock-background" width="300" height="200" fill="#04060b" />
+  <g class="clock" transform="translate(150 100)">
+    <ellipse class="clock-haze" rx="135" ry="60" fill="url(#svgcreator-clock-haze)" />
+    <g id="clock-quarter" class="clock-face clock-quarter" clip-path="url(#svgcreator-clock-300x200-quarter)" mask="url(#svgcreator-clock-300x200-light)">
+      <path class="clock-recess" d="M-48 0A48 48 0 0 1 -0 -48L0 0Z" fill="#000" fill-opacity="0.35" />
+      <path class="clock-recess-rings" d="M-36 0A36 36 0 0 1 -0 -36M-24 0A24 24 0 0 1 -0 -24" fill="none" stroke="#9aa2ad" stroke-width="0.32" stroke-opacity="0.35" />
+      <path class="clock-struts" d="M-9.1682 -2.8468L-46.0471 -13.5524L-45.2188 -16.1017L-9.0905 -3.0858ZM-6.8765 -6.6988L-34.8756 -32.9802L-32.9802 -34.8756L-6.6988 -6.8765ZM-3.0858 -9.0905L-16.1017 -45.2188L-13.5524 -46.0471L-2.8468 -9.1682Z" fill="#9aa2ad" fill-opacity="0.55" />
+      <path class="clock-ladder" d="M-68.4 0A68.4 68.4 0 0 1 -0 -68.4L-0 -49.6A49.6 49.6 0 0 0 -49.6 0Z" fill="#9aa2ad" fill-opacity="0.62" />
+      <path class="clock-ladder-light" d="M-68.4 0A68.4 68.4 0 0 1 -0 -68.4" fill="none" stroke="#fff" stroke-width="0.24" stroke-opacity="0.4" />
+      <path class="clock-ladder-dark" d="M-49.6 0A49.6 49.6 0 0 1 -0 -49.6" fill="none" stroke="#000" stroke-width="0.32" stroke-opacity="0.6" />
+      <path class="clock-ladder-windows" d="M-57.9774 -1.6195A58 58 0 0 1 -57.0471 -10.4701L-50.3589 -9.2426A51.2 51.2 0 0 0 -51.18 -1.4296ZM-66.774 -1.8652A66.8 66.8 0 0 1 -65.7026 -12.0587L-58.6209 -10.7589A59.6 59.6 0 0 0 -59.5768 -1.6641ZM-56.3737 -13.6382A58 58 0 0 1 -53.6237 -22.1021L-47.3368 -19.5108A51.2 51.2 0 0 0 -49.7644 -12.0393ZM-64.927 -15.7075A66.8 66.8 0 0 1 -61.7597 -25.4555L-55.1029 -22.7118A59.6 59.6 0 0 0 -57.9289 -14.0145ZM-52.3063 -25.061A58 58 0 0 1 -47.8566 -32.7681L-42.2458 -28.9263A51.2 51.2 0 0 0 -46.1738 -22.1228ZM-60.2424 -28.8633A66.8 66.8 0 0 1 -55.1176 -37.7398L-49.1768 -33.672A59.6 59.6 0 0 0 -53.7492 -25.7523ZM-45.9528 -35.3884A58 58 0 0 1 -39.9979 -42.002L-35.3085 -37.0776A51.2 51.2 0 0 0 -40.5652 -31.2394ZM-52.9249 -40.7577A66.8 66.8 0 0 1 -46.0666 -48.3747L-41.1013 -43.1606A59.6 59.6 0 0 0 -47.2205 -36.3647ZM-37.591 -44.1692A58 58 0 0 1 -30.3912 -49.4002L-26.8281 -43.6084A51.2 51.2 0 0 0 -33.1837 -38.9908ZM-43.2944 -50.8708A66.8 66.8 0 0 1 -35.0023 -56.8954L-31.2296 -50.7629A59.6 59.6 0 0 0 -38.6279 -45.3877ZM-27.5862 -51.0196A58 58 0 0 1 -19.4562 -54.6393L-17.1751 -48.2333A51.2 51.2 0 0 0 -24.352 -45.038ZM-31.7717 -58.7605A66.8 66.8 0 0 1 -22.4082 -62.9294L-19.9929 -56.1466A59.6 59.6 0 0 0 -28.3472 -52.4271ZM-16.3758 -55.6402A58 58 0 0 1 -7.6709 -57.4905L-6.7715 -50.7502A51.2 51.2 0 0 0 -14.4559 -49.1169ZM-18.8604 -64.0822A66.8 66.8 0 0 1 -8.8347 -66.2132L-7.8825 -59.0764A59.6 59.6 0 0 0 -16.8276 -57.1751ZM-4.4497 -57.8291A58 58 0 0 1 -1.6195 -57.9774L-1.4296 -51.18A51.2 51.2 0 0 0 -3.928 -51.0491ZM-5.1248 -66.6031A66.8 66.8 0 0 1 -1.8652 -66.774L-1.6641 -59.5768A59.6 59.6 0 0 0 -4.5725 -59.4243Z" fill="#000" fill-opacity="0.6" />
+      <path class="clock-outer-rail" d="M-71.44 0A71.44 71.44 0 0 1 -0 -71.44L-0 -70A70 70 0 0 0 -70 0Z" fill="#9aa2ad" fill-opacity="0.6" />
+      <path class="clock-outer-rail-light" d="M-71.44 0A71.44 71.44 0 0 1 -0 -71.44" fill="none" stroke="#fff" stroke-width="0.24" stroke-opacity="0.4" />
+      <path class="clock-outer-rail-dark" d="M-70 0A70 70 0 0 1 -0 -70" fill="none" stroke="#000" stroke-width="0.32" stroke-opacity="0.6" />
+    </g>
+    <g id="clock-rest" class="clock-face clock-rest" clip-path="url(#svgcreator-clock-300x200-rest)" mask="url(#svgcreator-clock-300x200-light)">
+      <path class="clock-recess" d="M0 -24A24 24 0 1 1 -24 0L0 0Z" fill="#000" fill-opacity="0.3" />
+      <g class="clock-plate" filter="url(#svgcreator-clock-300x200-grunge)">
+        <path class="clock-plate-metal" d="M58.3006 10.28A59.2 59.2 0 0 1 -48.4938 33.9557L-19.6596 13.7658A24 24 0 0 0 23.6354 4.1676Z" fill="#9aa2ad" fill-opacity="0.5" />
+        <path class="clock-plate-metal-light" d="M58.3006 10.28A59.2 59.2 0 0 1 -48.4938 33.9557" fill="none" stroke="#fff" stroke-width="0.24" stroke-opacity="0.4" />
+        <path class="clock-plate-metal-dark" d="M23.6354 4.1676A24 24 0 0 1 -19.6596 13.7658" fill="none" stroke="#000" stroke-width="0.32" stroke-opacity="0.6" />
+        <path class="clock-plate-grooves" d="M40.968 7.2238A41.6 41.6 0 0 1 -34.0767 23.8608M13.7658 19.6596L33.9557 48.4938M-4.1676 23.6354L-10.28 58.3006" fill="none" stroke="#000" stroke-width="0.64" stroke-opacity="0.5" />
+      </g>
+      <path class="clock-tick-rail" d="M60.4139 -34.88A69.76 69.76 0 0 1 -57.144 40.0127L-56.3577 39.4621A68.8 68.8 0 0 0 59.5825 -34.4Z" fill="#9aa2ad" fill-opacity="0.6" />
+      <path class="clock-tick-rail-light" d="M60.4139 -34.88A69.76 69.76 0 0 1 -57.144 40.0127" fill="none" stroke="#fff" stroke-width="0.24" stroke-opacity="0.4" />
+      <path class="clock-tick-rail-dark" d="M59.5825 -34.4A68.8 68.8 0 0 1 -56.3577 39.4621" fill="none" stroke="#000" stroke-width="0.32" stroke-opacity="0.6" />
+      <path class="clock-ticks" d="M58.4669 -26.0311L62.8519 -27.9835M60.8676 -19.7771L65.4327 -21.2604M62.6014 -13.3063L67.2966 -14.3043M63.6494 -6.6898L68.4231 -7.1916M63.6494 6.6898L68.4231 7.1916M62.6014 13.3063L67.2966 14.3043M60.8676 19.7771L65.4327 21.2604M58.4669 26.0311L62.8519 27.9835M51.7771 37.6183L55.6604 40.4396M47.5613 42.8244L51.1284 46.0362M42.8244 47.5613L46.0362 51.1284M37.6183 51.7771L40.4396 55.6604M26.0311 58.4669L27.9835 62.8519M19.7771 60.8676L21.2604 65.4327M13.3063 62.6014L14.3043 67.2966M6.6898 63.6494L7.1916 68.4231M-6.6898 63.6494L-7.1916 68.4231M-13.3063 62.6014L-14.3043 67.2966M-19.7771 60.8676L-21.2604 65.4327M-26.0311 58.4669L-27.9835 62.8519M-37.6183 51.7771L-40.4396 55.6604M-42.8244 47.5613L-46.0362 51.1284M-47.5613 42.8244L-51.1284 46.0362M-51.7771 37.6183L-55.6604 40.4396" fill="none" stroke="#9aa2ad" stroke-width="0.48" stroke-opacity="0.6" />
+      <path class="clock-ticks-major" d="M52.6543 -30.4L62.3538 -36M60.8 -0L72 -0M52.6543 30.4L62.3538 36M30.4 52.6543L36 62.3538M0 60.8L0 72M-30.4 52.6543L-36 62.3538" fill="none" stroke="#9aa2ad" stroke-width="1.12" stroke-opacity="0.85" />
+      <path class="clock-ladder" d="M-56.03 39.2326A68.4 68.4 0 0 1 -68.4 0L-49.6 0A49.6 49.6 0 0 0 -40.6299 28.4494Z" fill="#9aa2ad" fill-opacity="0.62" />
+      <path class="clock-ladder-light" d="M-56.03 39.2326A68.4 68.4 0 0 1 -68.4 0" fill="none" stroke="#fff" stroke-width="0.24" stroke-opacity="0.4" />
+      <path class="clock-ladder-dark" d="M-40.6299 28.4494A49.6 49.6 0 0 1 -49.6 0" fill="none" stroke="#000" stroke-width="0.32" stroke-opacity="0.6" />
+      <path class="clock-ladder-windows" d="M-48.4212 31.9279A58 58 0 0 1 -52.7357 24.1443L-46.5529 21.3136A51.2 51.2 0 0 0 -42.7442 28.1846ZM-55.7678 36.7721A66.8 66.8 0 0 1 -60.737 27.8076L-54.1905 24.8103A59.6 59.6 0 0 0 -49.7569 32.8087ZM-54.0012 21.1629A58 58 0 0 1 -56.6032 12.6523L-49.9669 11.1689A51.2 51.2 0 0 0 -47.6701 18.6817ZM-62.1945 24.3738A66.8 66.8 0 0 1 -65.1912 14.572L-58.1646 13.0013A59.6 59.6 0 0 0 -55.4909 21.7467ZM-57.2212 9.4729A58 58 0 0 1 -57.9774 1.6195L-51.18 1.4296A51.2 51.2 0 0 0 -50.5125 8.3623ZM-65.903 10.9102A66.8 66.8 0 0 1 -66.774 1.8652L-59.5768 1.6641A59.6 59.6 0 0 0 -58.7997 9.7342Z" fill="#000" fill-opacity="0.6" />
+      <path class="clock-rays" d="M8.3165 -39.1259L11.3104 -53.2112M10.0152 -38.7259L12.0182 -46.4711M11.6949 -38.2522L17.3084 -56.6132M13.3523 -37.7057L17.0909 -48.2632M14.9843 -37.0874L20.978 -51.9223M16.5877 -36.3985L19.2418 -42.2222M18.1596 -35.6403L26.1499 -51.322M19.6969 -34.8142L26.7878 -47.3473M21.1968 -33.9219L25.4361 -40.7063M22.6562 -32.965L33.5312 -48.7883M24.0726 -31.9454L30.8129 -40.8901M25.4431 -30.865L35.6204 -43.211M26.7652 -29.7258L31.0477 -34.4819M28.0364 -28.53L40.3724 -41.0832M29.2541 -27.2799L39.7856 -37.1007M30.4162 -25.9779L36.4995 -31.1735M31.5204 -24.6265L46.6502 -36.4472M32.5646 -23.2281L41.6827 -29.732M33.5468 -21.7856L46.9656 -30.4998M5.3442 -38.0263A38.4 38.4 0 0 1 33.9052 -18.0277" fill="none" stroke="#9aa2ad" stroke-width="0.56" stroke-opacity="0.6" />
+    </g>
+    <g class="clock-dial" fill="#e9edf3">
+      <path class="clock-dots" d="M7.6423 -79.5618a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M15.9129 -78.2518a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M24.0014 -76.0845a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M31.8189 -73.0836a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M46.3028 -64.7214a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M52.8104 -59.4516a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M58.7316 -53.5304a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M64.0014 -47.0228a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M72.3636 -32.5389a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M75.3645 -24.7214a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M77.5318 -16.6329a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M78.8418 -8.3623a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M78.8418 8.3623a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M77.5318 16.6329a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M75.3645 24.7214a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M72.3636 32.5389a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M64.0014 47.0228a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M58.7316 53.5304a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M52.8104 59.4516a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M46.3028 64.7214a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M31.8189 73.0836a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M24.0014 76.0845a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M15.9129 78.2518a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M7.6423 79.5618a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M-9.0823 79.5618a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M-17.3529 78.2518a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M-25.4414 76.0845a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M-33.2589 73.0836a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M-47.7428 64.7214a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M-54.2504 59.4516a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M-60.1716 53.5304a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M-65.4414 47.0228a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M-73.8036 32.5389a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M-76.8045 24.7214a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M-78.9718 16.6329a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M-80.2818 8.3623a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M-80.2818 -8.3623a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M-78.9718 -16.6329a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M-76.8045 -24.7214a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M-73.8036 -32.5389a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M-65.4414 -47.0228a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M-60.1716 -53.5304a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M-54.2504 -59.4516a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M-47.7428 -64.7214a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M-33.2589 -73.0836a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M-25.4414 -76.0845a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M-17.3529 -78.2518a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0M-9.0823 -79.5618a0.72 0.72 0 1 0 1.44 0a0.72 0.72 0 1 0 -1.44 0" />
+      <g class="clock-numerals" font-family="'Times New Roman', Georgia, serif" font-size="6.8" text-anchor="middle" dominant-baseline="central">
+        <text y="-80">XII</text>
+        <text transform="rotate(30)" y="-80">I</text>
+        <text transform="rotate(60)" y="-80">II</text>
+        <text transform="rotate(90)" y="-80">III</text>
+        <text transform="rotate(120)" y="-80">IV</text>
+        <text transform="rotate(150)" y="-80">V</text>
+        <text transform="rotate(180)" y="-80">VI</text>
+        <text transform="rotate(210)" y="-80">VII</text>
+        <text transform="rotate(240)" y="-80">VIII</text>
+        <text transform="rotate(270)" y="-80">IX</text>
+        <text transform="rotate(300)" y="-80">X</text>
+        <text transform="rotate(330)" y="-80">XI</text>
+      </g>
+    </g>
+    <g class="clock-hands" filter="url(#svgcreator-clock-hand-shadow)">
+      <g id="hour-hand" class="clock-hand clock-hand-hour" transform="rotate(224.5333)">
+        <path d="M0 -40C1.7 -37.2 5.78 -33.6 6.8 -26.4L2.8 -29.6C1.68 -20 3.92 -8 2.8 0L6.16 5.6L0 11.2L-6.16 5.6L-2.8 0C-3.92 -8 -1.68 -20 -2.8 -29.6L-6.8 -26.4C-5.78 -33.6 -1.7 -37.2 0 -40Z" fill="#c9d0d9" stroke="#000" stroke-opacity="0.35" stroke-width="0.24" stroke-linejoin="round" />
+        <path d="M0 -40C1.7 -37.2 5.78 -33.6 6.8 -26.4L2.8 -29.6C1.68 -20 3.92 -8 2.8 0L6.16 5.6L0 11.2L-6.16 5.6L-2.8 0C-3.92 -8 -1.68 -20 -2.8 -29.6L-6.8 -26.4C-5.78 -33.6 -1.7 -37.2 0 -40Z" fill="url(#svgcreator-clock-bevel)" />
+        <path d="M0 -38.4L0 6.72" stroke="#fff" stroke-opacity="0.45" stroke-width="0.32" />
+      </g>
+      <g id="minute-hand" class="clock-hand clock-hand-minute" transform="rotate(174.4)">
+        <path d="M0 -60.8C1.3 -56.544 4.42 -51.072 5.2 -40.128L1.76 -44.992C1.056 -30.4 2.464 -12.16 1.76 0L3.872 6.4L0 12.8L-3.872 6.4L-1.76 0C-2.464 -12.16 -1.056 -30.4 -1.76 -44.992L-5.2 -40.128C-4.42 -51.072 -1.3 -56.544 0 -60.8Z" fill="#c9d0d9" stroke="#000" stroke-opacity="0.35" stroke-width="0.24" stroke-linejoin="round" />
+        <path d="M0 -60.8C1.3 -56.544 4.42 -51.072 5.2 -40.128L1.76 -44.992C1.056 -30.4 2.464 -12.16 1.76 0L3.872 6.4L0 12.8L-3.872 6.4L-1.76 0C-2.464 -12.16 -1.056 -30.4 -1.76 -44.992L-5.2 -40.128C-4.42 -51.072 -1.3 -56.544 0 -60.8Z" fill="url(#svgcreator-clock-bevel)" />
+        <path d="M0 -58.368L0 7.68" stroke="#fff" stroke-opacity="0.45" stroke-width="0.32" />
+      </g>
+      <g id="second-hand" class="clock-hand clock-hand-second" transform="rotate(24)">
+        <path d="M0 -70.4C0.64 -65.472 2.176 -59.136 2.56 -46.464L0.7168 -52.096C0.4301 -35.2 0.896 -14.08 0.64 0L1.408 9.6L0 19.2L-1.408 9.6L-0.64 0C-0.896 -14.08 -0.4301 -35.2 -0.7168 -52.096L-2.56 -46.464C-2.176 -59.136 -0.64 -65.472 0 -70.4Z" fill="#c9d0d9" stroke="#000" stroke-opacity="0.35" stroke-width="0.24" stroke-linejoin="round" />
+        <path d="M0 -70.4C0.64 -65.472 2.176 -59.136 2.56 -46.464L0.7168 -52.096C0.4301 -35.2 0.896 -14.08 0.64 0L1.408 9.6L0 19.2L-1.408 9.6L-0.64 0C-0.896 -14.08 -0.4301 -35.2 -0.7168 -52.096L-2.56 -46.464C-2.176 -59.136 -0.64 -65.472 0 -70.4Z" fill="url(#svgcreator-clock-bevel)" />
+        <path d="M0 -67.584L0 11.52" stroke="#fff" stroke-opacity="0.45" stroke-width="0.16" />
+      </g>
+      <g class="clock-hub">
+        <circle r="3.6" fill="#c9d0d9" stroke="#000" stroke-width="0.24" stroke-opacity="0.4" />
+        <circle r="3.6" fill="url(#svgcreator-clock-bevel)" />
+        <circle r="1.28" fill="#1d2127" />
+      </g>
+    </g>
+    <g class="clock-glow" style="mix-blend-mode:screen;pointer-events:none">
+      <ellipse rx="150" ry="4.8" fill="url(#svgcreator-clock-streak)" />
+      <circle r="24" fill="url(#svgcreator-clock-core)" opacity="0.85" />
+    </g>
+  </g>
+</svg>

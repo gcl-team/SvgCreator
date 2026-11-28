@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.CommandLine;
 using SvgCreator;
 using SvgCreator.Cli;
@@ -112,6 +113,7 @@ var rootCommand = new RootCommand("Convert an image into a line-art SVG (black i
     MailCommand(),
     MapCommand(),
     NewsletterCommand(),
+    ClockCommand(),
 };
 
 rootCommand.SetAction(async (parseResult, cancellationToken) =>
@@ -484,6 +486,66 @@ static Command NewsletterCommand()
             return 0;
         }
         catch (Exception ex) when (ex is InvalidDataException or ArgumentException or IOException)
+        {
+            await Console.Error.WriteLineAsync($"Error: {ex.Message}");
+            return 1;
+        }
+    });
+
+    return command;
+}
+
+// The clock is drawn, not converted, so it takes no input image.
+static Command ClockCommand()
+{
+    var defaults = new ClockOptions();
+    var output = new Option<FileInfo>("--output", "-o") { Description = "Output SVG path.", Required = true };
+    var width = new Option<int>("--width") { Description = "Canvas width in pixels.", DefaultValueFactory = _ => defaults.Width };
+    var height = new Option<int>("--height") { Description = "Canvas height in pixels.", DefaultValueFactory = _ => defaults.Height };
+    var time = new Option<string>("--time")
+    {
+        Description = "The time the hands show, H:mm:ss (24-hour is fine). A page script can turn the hands later by their ids: hour-hand, minute-hand, second-hand.",
+        DefaultValueFactory = _ => defaults.Time.ToString("H:mm:ss", CultureInfo.InvariantCulture),
+    };
+    var backgroundColor = new Option<string>("--background-color") { Description = "Background colour: hex, a CSS name or rgb()/hsl().", DefaultValueFactory = _ => defaults.BackgroundColor };
+    var dialColor = new Option<string>("--dial-color") { Description = "Colour of the numerals and minute dots.", DefaultValueFactory = _ => defaults.DialColor };
+    var faceColor = new Option<string>("--face-color") { Description = "Colour of the inner face's tracks, bands and gear.", DefaultValueFactory = _ => defaults.FaceColor };
+    var handColor = new Option<string>("--hand-color") { Description = "Colour of the hands (a bevel is shaded over it).", DefaultValueFactory = _ => defaults.HandColor };
+    var glow = new Option<bool>("--glow") { Description = "Draw the light flare (use '--glow false' to leave it out).", DefaultValueFactory = _ => defaults.Glow };
+
+    var command = new Command("clock", "Make an analogue clock: Roman numerals, a face in two layers (clock-quarter, IX to XII, and clock-rest) and three silver hands.")
+    {
+        output, width, height, time, backgroundColor, dialColor, faceColor, handColor, glow,
+    };
+
+    command.SetAction(async (parseResult, cancellationToken) =>
+    {
+        var target = parseResult.GetRequiredValue(output);
+        var text = parseResult.GetRequiredValue(time);
+        if (!TimeOnly.TryParse(text, CultureInfo.InvariantCulture, out var shown))
+        {
+            await Console.Error.WriteLineAsync($"Error: --time '{text}' isn't a time; use H:mm:ss, such as 7:29:04.");
+            return 1;
+        }
+
+        try
+        {
+            var svg = new ClockGenerator().Create(new ClockOptions
+            {
+                Width = parseResult.GetValue(width),
+                Height = parseResult.GetValue(height),
+                Time = shown,
+                BackgroundColor = parseResult.GetRequiredValue(backgroundColor),
+                DialColor = parseResult.GetRequiredValue(dialColor),
+                FaceColor = parseResult.GetRequiredValue(faceColor),
+                HandColor = parseResult.GetRequiredValue(handColor),
+                Glow = parseResult.GetValue(glow),
+            });
+            await File.WriteAllTextAsync(target.FullName, svg, cancellationToken);
+            Console.WriteLine($"Wrote {target.FullName}");
+            return 0;
+        }
+        catch (Exception ex) when (ex is ArgumentException or IOException)
         {
             await Console.Error.WriteLineAsync($"Error: {ex.Message}");
             return 1;

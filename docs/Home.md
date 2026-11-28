@@ -30,6 +30,7 @@ flowchart LR
 | Envelope + stamp + postmark, composed | [Mail Piece](Mail-Piece.md) | `MailPieceGenerator.cs`, `Composition/MailPieceComposer.cs` |
 | Travel map from a list of stops (separate generator) | [Travel Map](Travel-Map.md) | `TravelMapGenerator.cs`, `Mapping/`, `Svg/TravelMapWriter.cs`, `Svg/ItineraryPanel.cs` |
 | Newsletter: a header, hero and footer around blocks, travel maps and stamps among them | [Newsletter](Newsletter.md) | `NewsletterGenerator.cs`, `Composition/NewsletterComposer.cs`, `Composition/NewsletterImages.cs` |
+| Analogue clock with a two-layer face and scriptable hands (separate generator) | [Clock](Clock.md) | `ClockGenerator.cs`, `Svg/ClockWriter.cs` |
 
 Cross-cutting topics:
 

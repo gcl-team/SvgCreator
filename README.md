@@ -64,6 +64,10 @@ dotnet run --project src/SvgCreator.Cli -- envelope -o envelope.svg --style crum
 # all together: envelope, postage stamp and postmark
 dotnet run --project src/SvgCreator.Cli -- mail -o mail.svg --stamp-image picture.png --country SINGAPORE --postmark-image seal.png --postmark-mode Threshold
 
+# analogue clock: Roman numerals, a face in two layers (clock-quarter, clock-rest) and silver hands
+# with ids hour-hand, minute-hand and second-hand for a page script to turn; shows 7:29:04 by default
+dotnet run --project src/SvgCreator.Cli -- clock -o clock.svg --time 10:08:30
+
 # travel map: numbered stops from a JSON file, joined by arrows in travel order
 dotnet run --project src/SvgCreator.Cli -- map stops.json -o trip.svg
 dotnet run --project src/SvgCreator.Cli -- map stops.json -o trip.svg --layout panel --width 1600 --height 1000
