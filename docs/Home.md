@@ -1,6 +1,6 @@
 # SvgCreator technical notes
 
-SvgCreator turns a raster image, such as an anime character illustration, into a **line-art SVG**: black ink outlines with no colouring. These pages record the techniques used in the project, why each one was chosen over the alternatives, and the pitfalls hit along the way, with the measurements that drove each decision.
+SvgCreator turns a raster image, such as an anime character illustration, into a **line-art SVG**: black ink outlines with no colouring, or, in Colors mode, flat colour regions, or, in Regions mode, the lines plus every enclosed area as its own coloured part. These pages record the techniques used in the project, why each one was chosen over the alternatives, and the pitfalls hit along the way, with the measurements that drove each decision.
 
 > These pages are generated from [`docs/`](https://github.com/gcl-team/SvgCreator/tree/main/docs) in the repository, which is the source of truth. Edit them there; direct wiki edits are overwritten on the next sync.
 
@@ -19,6 +19,9 @@ flowchart LR
 | Stage | Page | Code |
 |---|---|---|
 | Extract ink | [Line Extraction](Line-Extraction.md), [Colour Edges](Colour-Edges.md) | `src/SvgCreator/Imaging/` |
+| Or keep the colours: flat colour regions (`--mode Colors`) | [Colour Regions](Colour-Regions.md) | `Imaging/ColorQuantizer.cs`, `LineArtTracer.cs` |
+| Or split into parts: lines plus each enclosed area (`--mode Regions`) | [Enclosed Regions](Enclosed-Regions.md) | `RegionTracer.cs` |
+| Ink as centreline strokes instead of outlines (`--centerline`) | [Centreline Strokes](Centreline-Strokes.md) | `Tracing/Skeleton.cs`, `Fitting/StrokeBuilder.cs` |
 | Label components | [Connected Components](Connected-Components.md) | `Tracing/ComponentLabeler.cs` |
 | Trace contours | [Contour Tracing](Contour-Tracing.md) | `Tracing/ContourTracer.cs` |
 | Fit curves | [Curve Fitting](Curve-Fitting.md) | `Fitting/` |

@@ -11,6 +11,8 @@ namespace SvgCreator.Svg;
 /// native shapes: a solid ellipse becomes <c>&lt;circle&gt;</c>/<c>&lt;ellipse&gt;</c>, a band between
 /// two concentric ellipses becomes one stroked <c>&lt;circle&gt;</c>/<c>&lt;ellipse&gt;</c>, and any
 /// other elliptical contour is drawn with native arc (<c>a</c>) commands inside its path.
+/// A drawing with colour layers gets one coloured <c>&lt;g id="…"&gt;</c> per layer instead, and when a
+/// layer has several regions, each its own id (<c>…-MMM</c>), so scripts can address and animate them.
 /// </summary>
 internal static class SvgWriter
 {
@@ -32,20 +34,159 @@ internal static class SvgWriter
                 xml.WriteAttributeString("filter", $"url(#{filterId})");
             }
 
-            foreach (var group in GroupByComponent(drawing.Contours))
+            if (drawing.Layers is { } layers)
             {
-                if (TryWriteShape(xml, group, fillColor))
-                {
-                    continue;
-                }
-
-                xml.WriteStartElement("path", Namespace);
-                xml.WriteAttributeString("d", PathData(group));
-                xml.WriteEndElement();
+                WriteLayers(xml, layers);
+            }
+            else
+            {
+                WriteComponents(xml, drawing.Contours, fillColor, idPrefix: null);
             }
 
             xml.WriteEndElement();
         });
+
+    // Each region is traced on its own, so neighbouring fitted outlines can part by a fraction of a
+    // pixel; a stroke of the region's own colour half a pixel wide on each side closes those seams.
+    internal const double SeamStrokeWidth = 1.0;
+
+    private static void WriteLayers(XmlWriter xml, IReadOnlyList<ColorLayer> layers)
+    {
+        if (layers.Any(l => l.SealSeams))
+        {
+            xml.WriteAttributeString("stroke-width", Format(SeamStrokeWidth));
+            xml.WriteAttributeString("stroke-linejoin", "round");
+        }
+
+        foreach (var layer in layers)
+        {
+            xml.WriteStartElement("g", Namespace);
+            xml.WriteAttributeString("id", layer.Id);
+            xml.WriteAttributeString("fill", layer.Color);
+            if (layer.SealSeams)
+            {
+                xml.WriteAttributeString("stroke", layer.Color);
+            }
+
+            // The group is the part to animate; its regions only need ids when there are several.
+            var several = layer.Contours.Select(c => c.Label).Distinct().Skip(1).Any();
+            WriteComponents(xml, layer.Contours, layer.Color, several ? layer.Id : null);
+            WriteStrokes(xml, layer);
+            xml.WriteEndElement();
+        }
+    }
+
+    // Centreline strokes: one unfilled path each, with its own width and id (so each can be drawn
+    // on, e.g. by animating stroke-dashoffset). Round caps and joins rebuild the line ends.
+    private static void WriteStrokes(XmlWriter xml, ColorLayer layer)
+    {
+        if (layer.Strokes.Count == 0)
+        {
+            return;
+        }
+
+        xml.WriteAttributeString("stroke", layer.Color);
+        xml.WriteAttributeString("stroke-linecap", "round");
+        xml.WriteAttributeString("stroke-linejoin", "round");
+        if (layer.CompactStrokes)
+        {
+            WriteCompactStrokes(xml, layer.Strokes);
+            return;
+        }
+
+        for (var i = 0; i < layer.Strokes.Count; i++)
+        {
+            var stroke = layer.Strokes[i];
+            xml.WriteStartElement("path", Namespace);
+            xml.WriteAttributeString("id", $"{layer.Id}-{i + 1:000}");
+            xml.WriteAttributeString("fill", "none");
+            xml.WriteAttributeString("stroke-width", Format(stroke.Width));
+            xml.WriteAttributeString("d", StrokeData(stroke));
+            xml.WriteEndElement();
+        }
+    }
+
+    /// <summary>Compact strokes share a path when their widths round to the same multiple of this (px).</summary>
+    internal const double CompactWidthStep = 0.5;
+
+    // One path per rounded width, its strokes as subpaths. Each subpath starts with an absolute M,
+    // so concatenating their data is enough.
+    private static void WriteCompactStrokes(XmlWriter xml, IReadOnlyList<StrokePath> strokes)
+    {
+        var byWidth = strokes
+            .GroupBy(s => Math.Max(CompactWidthStep, Math.Round(s.Width / CompactWidthStep) * CompactWidthStep))
+            .OrderByDescending(g => g.Key);
+        foreach (var group in byWidth)
+        {
+            xml.WriteStartElement("path", Namespace);
+            xml.WriteAttributeString("fill", "none");
+            xml.WriteAttributeString("stroke-width", Format(group.Key));
+            xml.WriteAttributeString("d", string.Concat(group.Select(StrokeData)));
+            xml.WriteEndElement();
+        }
+    }
+
+    /// <summary>Path data for an open or closed stroke, in the same compact form as <see cref="PathData"/>.</summary>
+    internal static string StrokeData(StrokePath stroke)
+    {
+        var sb = new StringBuilder();
+        var segments = stroke.Segments;
+        var current = Tenths(segments[0].P0);
+        sb.Append('M');
+        AppendNumber(sb, current.X);
+        AppendNumber(sb, current.Y);
+        for (var i = 0; i < segments.Count; i++)
+        {
+            var segment = segments[i];
+            var end = Tenths(segment.P3);
+            if (segment.IsNearlyLine(LineTolerance))
+            {
+                if (!(stroke.Closed && i == segments.Count - 1))
+                {
+                    sb.Append('l');
+                    AppendDelta(sb, end, current);
+                }
+            }
+            else
+            {
+                sb.Append('c');
+                AppendDelta(sb, Tenths(segment.P1), current);
+                AppendDelta(sb, Tenths(segment.P2), current);
+                AppendDelta(sb, end, current);
+            }
+
+            current = end;
+        }
+
+        if (stroke.Closed)
+        {
+            sb.Append('Z');
+        }
+
+        return sb.ToString();
+    }
+
+    private static void WriteComponents(XmlWriter xml, IReadOnlyList<CurveContour> contours, string color, string? idPrefix)
+    {
+        var groups = GroupByComponent(contours);
+        for (var i = 0; i < groups.Count; i++)
+        {
+            var id = idPrefix is null ? null : $"{idPrefix}-{i + 1:000}";
+            if (TryWriteShape(xml, groups[i], color, id))
+            {
+                continue;
+            }
+
+            xml.WriteStartElement("path", Namespace);
+            if (id is not null)
+            {
+                xml.WriteAttributeString("id", id);
+            }
+
+            xml.WriteAttributeString("d", PathData(groups[i]));
+            xml.WriteEndElement();
+        }
+    }
 
     /// <summary>
     /// Writes an SVG document of the given size: the style's filter definition, then the content,
@@ -83,11 +224,11 @@ internal static class SvgWriter
     }
 
     // A component that is exactly one solid ellipse, or one elliptical band, becomes a native shape.
-    private static bool TryWriteShape(XmlWriter xml, List<CurveContour> group, string fillColor)
+    private static bool TryWriteShape(XmlWriter xml, List<CurveContour> group, string fillColor, string? id)
     {
         if (group is [{ IsHole: false, Ellipse: { } solid }])
         {
-            WriteEllipse(xml, solid);
+            WriteEllipse(xml, solid, id);
             xml.WriteEndElement();
             return true;
         }
@@ -97,7 +238,7 @@ internal static class SvgWriter
             && group.Find(c => c.IsHole)?.Ellipse is { } inner
             && Ellipse.TryMakeRing(outer, inner, RingTolerance, out var middle, out var width))
         {
-            WriteEllipse(xml, middle);
+            WriteEllipse(xml, middle, id);
             xml.WriteAttributeString("fill", "none");
             xml.WriteAttributeString("stroke", fillColor);
             xml.WriteAttributeString("stroke-width", Format(width));
@@ -109,10 +250,15 @@ internal static class SvgWriter
     }
 
     // Leaves the element open so callers can add attributes.
-    private static void WriteEllipse(XmlWriter xml, Ellipse e)
+    private static void WriteEllipse(XmlWriter xml, Ellipse e, string? id)
     {
         var circle = e.IsCircle(CircleTolerance);
         xml.WriteStartElement(circle ? "circle" : "ellipse", Namespace);
+        if (id is not null)
+        {
+            xml.WriteAttributeString("id", id);
+        }
+
         xml.WriteAttributeString("cx", Format(e.Center.X));
         xml.WriteAttributeString("cy", Format(e.Center.Y));
         if (circle)

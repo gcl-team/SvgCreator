@@ -3,6 +3,9 @@
 **Pipeline**
 - [Line Extraction](Line-Extraction.md)
 - [Colour Edges](Colour-Edges.md)
+- [Colour Regions](Colour-Regions.md)
+- [Enclosed Regions](Enclosed-Regions.md)
+- [Centreline Strokes](Centreline-Strokes.md)
 - [Connected Components](Connected-Components.md)
 - [Contour Tracing](Contour-Tracing.md)
 - [Curve Fitting](Curve-Fitting.md)

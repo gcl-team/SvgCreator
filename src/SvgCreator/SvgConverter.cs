@@ -46,8 +46,8 @@ public sealed class SvgConverter : ISvgConverter
     /// <summary>Writes a traced drawing in the options' style and ink.</summary>
     internal static string Render(TracedDrawing drawing, SvgConversionOptions options)
     {
-        // The stamp texture follows line thickness, which LineSigma sets in Lines mode.
-        var stampScale = options.Mode == ExtractionMode.Lines ? options.LineSigma : 1.0;
+        // The stamp texture follows line thickness, which LineSigma sets when lines are extracted.
+        var stampScale = options.Mode is ExtractionMode.Lines or ExtractionMode.Regions ? options.LineSigma : 1.0;
         var style = SvgStyle.For(options.Style, drawing, options.StampSeed, stampScale);
         return SvgWriter.Write(drawing, options.FillColor, style);
     }

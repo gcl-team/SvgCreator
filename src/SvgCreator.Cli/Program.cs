@@ -15,7 +15,7 @@ var outputOption = new Option<FileInfo?>("--output", "-o")
 
 var modeOption = new Option<ExtractionMode>("--mode", "-m")
 {
-    Description = "Lines: find drawn lines by local contrast (coloured art). Threshold: everything darker than --threshold is ink (clean line art).",
+    Description = "Lines: find drawn lines by local contrast (coloured art). Threshold: everything darker than --threshold is ink (clean line art). Colors: trace flat colour regions, keeping the colours. Regions: Lines plus every area the lines enclose as its own filled region.",
     DefaultValueFactory = _ => SvgConversionOptions.Default.Mode,
 };
 
@@ -49,9 +49,35 @@ var thresholdOption = new Option<int>("--threshold", "-t")
     DefaultValueFactory = _ => SvgConversionOptions.Default.Threshold,
 };
 
+var colorsOption = new Option<int>("--colors")
+{
+    Description = "Colors mode (and Regions with --split-colors): how many flat colours (2-256) the image is reduced to.",
+    DefaultValueFactory = _ => SvgConversionOptions.Default.Colors,
+};
+
+var dropBackgroundOption = new Option<bool>("--drop-background")
+{
+    Description = "Colors and Regions modes: leave out the colour covering most of the image border, making a plain backdrop transparent.",
+};
+
+var splitColorsOption = new Option<bool>("--split-colors")
+{
+    Description = "Regions mode: also split enclosed areas where the colour changes (reduced to --colors colours), for colour borders without a drawn line.",
+};
+
+var centerlineOption = new Option<bool>("--centerline")
+{
+    Description = "Draw the ink as centreline strokes (one path per stroke, own width and id) instead of filled outlines: smaller, and strokes can be animated drawing on. Not for Colors mode.",
+};
+
+var compactOption = new Option<bool>("--compact")
+{
+    Description = "With --centerline: one path per stroke width (rounded to 0.5 px) instead of one per stroke. Much smaller, but strokes lose their ids.",
+};
+
 var minAreaOption = new Option<int>("--min-area")
 {
-    Description = "Discard ink specks with fewer pixels than this.",
+    Description = "Discard ink specks with fewer pixels than this (Colors mode: merge colour specks into their surroundings).",
     DefaultValueFactory = _ => SvgConversionOptions.Default.MinComponentArea,
 };
 
@@ -87,11 +113,11 @@ var stampSeedOption = new Option<int>("--stamp-seed")
 
 var inkColorOption = new Option<string>("--ink-color")
 {
-    Description = "Ink colour: hex (#c0392b), a CSS name (navy) or rgb()/hsl().",
+    Description = "Ink colour: hex (#c0392b), a CSS name (navy) or rgb()/hsl(). Ignored in Colors mode.",
     DefaultValueFactory = _ => SvgConversionOptions.Default.FillColor,
 };
 
-var rootCommand = new RootCommand("Convert an image into a line-art SVG (black ink outlines, no colouring).")
+var rootCommand = new RootCommand("Convert an image into an SVG: line art (ink outlines) or, with --mode Colors, flat colour regions.")
 {
     inputArgument,
     outputOption,
@@ -101,6 +127,11 @@ var rootCommand = new RootCommand("Convert an image into a line-art SVG (black i
     lineSigmaOption,
     colorContrastOption,
     thresholdOption,
+    colorsOption,
+    dropBackgroundOption,
+    splitColorsOption,
+    centerlineOption,
+    compactOption,
     minAreaOption,
     toleranceOption,
     cornerAngleOption,
@@ -128,6 +159,11 @@ rootCommand.SetAction(async (parseResult, cancellationToken) =>
         LineSigma = parseResult.GetValue(lineSigmaOption),
         ColorContrast = parseResult.GetValue(colorContrastOption),
         Threshold = parseResult.GetValue(thresholdOption),
+        Colors = parseResult.GetValue(colorsOption),
+        DropBackground = parseResult.GetValue(dropBackgroundOption),
+        SplitColors = parseResult.GetValue(splitColorsOption),
+        Centerline = parseResult.GetValue(centerlineOption),
+        Compact = parseResult.GetValue(compactOption),
         MinComponentArea = parseResult.GetValue(minAreaOption),
         CurveTolerance = parseResult.GetValue(toleranceOption),
         CornerAngle = parseResult.GetValue(cornerAngleOption),

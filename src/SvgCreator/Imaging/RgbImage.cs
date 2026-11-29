@@ -45,6 +45,17 @@ internal sealed class RgbImage
     /// </summary>
     public (float[] A, float[] B) ToLabChroma()
     {
+        var (_, a, b) = ToLab();
+        return (a, b);
+    }
+
+    /// <summary>
+    /// CIE L*a*b* (D65): lightness L* (0-100) plus the chroma planes of <see cref="ToLabChroma"/>.
+    /// Euclidean distance in these units approximates perceived colour difference (ΔE).
+    /// </summary>
+    public (float[] L, float[] A, float[] B) ToLab()
+    {
+        var l = new float[Width * Height];
         var a = new float[Width * Height];
         var b = new float[Width * Height];
         for (var i = 0; i < a.Length; i++)
@@ -57,11 +68,12 @@ internal sealed class RgbImage
             var z = ((0.0193339f * r) + (0.1191920f * g) + (0.9503041f * bl)) / 1.08883f;
 
             float fx = LabF(x), fy = LabF(y), fz = LabF(z);
+            l[i] = (116 * fy) - 16;
             a[i] = 500 * (fx - fy);
             b[i] = 200 * (fy - fz);
         }
 
-        return (a, b);
+        return (l, a, b);
     }
 
     private static float LabF(float t) =>

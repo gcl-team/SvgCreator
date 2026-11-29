@@ -66,6 +66,61 @@ public class SvgConverterTests
         Assert.Empty(XDocument.Parse(svg).Descendants(Svg + "circle"));
     }
 
+    private static MemoryStream RedSquareOnBlue()
+    {
+        using var bitmap = new SKBitmap(40, 40);
+        using (var canvas = new SKCanvas(bitmap))
+        using (var paint = new SKPaint { Color = new SKColor(220, 40, 40), IsAntialias = false })
+        {
+            canvas.Clear(new SKColor(30, 60, 200));
+            canvas.DrawRect(new SKRect(10, 10, 30, 30), paint);
+        }
+
+        var png = new MemoryStream();
+        bitmap.Encode(png, SKEncodedImageFormat.Png, 100);
+        png.Position = 0;
+        return png;
+    }
+
+    [Fact]
+    public void Convert_ColorsMode_WritesOneGroupPerColourWithItsFill()
+    {
+        using var png = RedSquareOnBlue();
+
+        var svg = new SvgConverter().Convert(png, new SvgConversionOptions { Mode = ExtractionMode.Colors });
+
+        var groups = XDocument.Parse(svg).Descendants(Svg + "g").Where(g => g.Attribute("id") is not null).ToList();
+        Assert.Equal(["color-01", "color-02"], groups.Select(g => (string)g.Attribute("id")!));
+        // Lighter colours are painted first.
+        Assert.Equal(["#dc2828", "#1e3cc8"], groups.Select(g => (string)g.Attribute("fill")!));
+        Assert.All(groups, g => Assert.Equal((string?)g.Attribute("fill"), (string?)g.Attribute("stroke")));
+        // A colour with a single region needs no id of its own: the group is the part.
+        var square = Assert.Single(groups[0].Elements(Svg + "path"));
+        Assert.Null(square.Attribute("id"));
+        Assert.Equal("M30 10l0 20l-20 0l0-20Z", (string?)square.Attribute("d"));
+    }
+
+    [Fact]
+    public void Convert_ColorsModeDropBackground_LeavesOutBorderColour()
+    {
+        using var png = RedSquareOnBlue();
+
+        var svg = new SvgConverter().Convert(png, new SvgConversionOptions { Mode = ExtractionMode.Colors, DropBackground = true });
+
+        var group = Assert.Single(XDocument.Parse(svg).Descendants(Svg + "g"), g => g.Attribute("id") is not null);
+        Assert.Equal("#dc2828", (string?)group.Attribute("fill"));
+    }
+
+    [Theory]
+    [InlineData(1)]
+    [InlineData(257)]
+    public void Convert_ColorsOutOfRange_Throws(int colors)
+    {
+        using var png = RedSquareOnBlue();
+
+        Assert.Throws<ArgumentOutOfRangeException>(() => new SvgConverter().Convert(png, new SvgConversionOptions { Mode = ExtractionMode.Colors, Colors = colors }));
+    }
+
     [Fact]
     public async Task ConvertAsync_BlankImage_ReturnsSvgWithoutPaths()
     {
